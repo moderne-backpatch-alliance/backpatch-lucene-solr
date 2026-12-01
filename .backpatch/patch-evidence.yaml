@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 8.8.2.1-backpatch-00001
+baseline: v8.8.2+backpatch.baseline
+fixes:
+  - cve: CVE-2023-50291
+    upstream_fix_url: https://github.com/apache/lucene-solr/commit/43739e2fb726038d55f6fd21d81307188b62adc6
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-50291
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-lucene-solr/commit/7e5310b
+    basis: backport
+    artifacts:
+      - org.apache.solr:solr-core
+    note: New in this release; ported onto 8.8.2; fixed at 8.8.2.1-backpatch-00001 (backpatch-lucene-solr@7e5310b).
+tests:
+  commit: 7e5310bf61622b2a24e58d552f94cdedcf7d1a6f
+  command: solr-ant.sh (Ant 1.9.16, Ivy 2.4.0, -Dtests.jvms=2 -Dtests.haltonfailure=false) ant test in solr/core with -Dtests.class for the config, configset, backup, core-admin, ZK client, security and handler classes of the line's CVEs, and in solr/solrj for SolrClientCacheTest, SolrZkClientTest, TestZkConfigManager, CloudSolrClientTest, CloudHttp2SolrClientTest, StreamExpressionTest; the report decides
+  runtime: openjdk version 1.8.0_382 (Zulu 8.0.382), Apache Ant 1.9.16, Ivy 2.4.0
+  report: solr-core-8.8.2.1-backpatch-00001-tests.zip
+  report_sha256: db56fa418f2486d81b6be0324094c5349496939668629fa2b7ea880962830350
+  result: pass
+  note: 261 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
