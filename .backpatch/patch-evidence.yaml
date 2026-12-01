@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 8.8.2.1-backpatch-00002
+release: 8.8.2.1-backpatch-00003
 baseline: v8.8.2+backpatch.baseline
 fixes:
   - cve: CVE-2023-50291
@@ -18,12 +18,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.solr:solr-core
-    note: New in this release; ported onto 8.8.2; fixed at 8.8.2.1-backpatch-00002 (backpatch-lucene-solr@d8effde).
+    note: Carried from 8.8.2.1-backpatch-00002; ported onto 8.8.2; fixed at 8.8.2.1-backpatch-00002 (backpatch-lucene-solr@d8effde).
+  - cve: CVE-2023-50386
+    upstream_fix_url: https://github.com/apache/lucene-solr/commit/7e9a2e67f812032a049836c3aa0b18bf5cd717f9
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-50386
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-lucene-solr/commit/d23a6c3
+    basis: adapted
+    artifacts:
+      - org.apache.solr:solr-core
+    note: New in this release; ported onto 8.8.2; fixed at 8.8.2.1-backpatch-00003 (backpatch-lucene-solr@d23a6c3).
 tests:
-  commit: d8effde7154679eb90c9570e807b8a1069b97459
+  commit: d23a6c331c90e7e23b6465d2c77b2ef1e2af1a4c
   command: solr-ant.sh (Ant 1.9.16, Ivy 2.4.0, -Dtests.jvms=2 -Dtests.haltonfailure=false) ant test in solr/core with -Dtests.class for the config, configset, backup, core-admin, ZK client, security and handler classes of the line's CVEs, and in solr/solrj for SolrClientCacheTest, SolrZkClientTest, TestZkConfigManager, CloudSolrClientTest, CloudHttp2SolrClientTest, StreamExpressionTest; the report decides
   runtime: openjdk version 1.8.0_382 (Zulu 8.0.382), Apache Ant 1.9.16, Ivy 2.4.0
-  report: solr-core-8.8.2.1-backpatch-00002-tests.zip
-  report_sha256: 7be6b3b5e03e8670cbf13efc8e04e7971ba174e34b629754a96ce93669c9cfaa
+  report: solr-core-8.8.2.1-backpatch-00003-tests.zip
+  report_sha256: f7ece5dc699511f409fa0998f9fe60cf67a962009313ed2c5a7fc57a64cf9e39
   result: pass
-  note: 262 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
+  note: 265 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
