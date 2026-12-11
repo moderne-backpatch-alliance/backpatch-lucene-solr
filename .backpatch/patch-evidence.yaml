@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 8.11.4.1-backpatch-00001
+baseline: v8.11.4+backpatch.baseline
+fixes:
+  - cve: CVE-2025-24814
+    upstream_fix_url: https://github.com/apache/solr/commit/f492e24881c5724a1b1baecfc9549e2cb0257525
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-24814
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-lucene-solr/commit/0e457bf
+    basis: adapted
+    artifacts:
+      - org.apache.solr:solr-core
+    note: New in this release; ported onto 8.11.4; fixed at 8.11.4.1-backpatch-00001 (backpatch-lucene-solr@0e457bf).
+tests:
+  commit: 0e457bf600f1819b64a74d35fc5fc006b315d044
+  command: solr-ant.sh (Ant 1.9.16, Ivy 2.4.0, -Dtests.jvms=2 -Dtests.haltonfailure=false) ant test in solr/core with -Dtests.class for the config, configset, backup, core-admin, ZK client, security and handler classes of the line's CVEs; the report decides
+  runtime: openjdk version 1.8.0_382 (Zulu 8.0.382), Apache Ant 1.9.16, Ivy 2.4.0
+  report: solr-core-8.11.4.1-backpatch-00001-tests.zip
+  report_sha256: 2f9c076fe4942fd80dad749fa8244f5e8f125bfcc283775796a2e384535ae165
+  result: pass
+  note: 193 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
