@@ -16,6 +16,8 @@
  */
 package org.apache.solr.cloud;
 
+import static org.apache.solr.core.SolrConfig.LIB_ENABLED_SYSPROP;
+
 import javax.script.ScriptEngineManager;
 import javax.servlet.FilterChain;
 import javax.servlet.ServletRequest;
@@ -125,6 +127,7 @@ public class TestConfigSetsAPI extends SolrCloudTestCase {
 
   @BeforeClass
   public static void setUpClass() throws Exception {
+    System.setProperty(LIB_ENABLED_SYSPROP, "true");
     System.setProperty("managed.schema.mutable", "true");
     configureCluster(1)
             .withSecurityJson(getSecurityJson())
