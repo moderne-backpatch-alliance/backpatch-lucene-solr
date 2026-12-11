@@ -30,6 +30,7 @@ import java.util.stream.Collectors;
 
 import org.apache.http.auth.BasicUserPrincipal;
 import org.apache.solr.SolrTestCaseJ4;
+import org.apache.solr.common.SolrException;
 import org.apache.solr.common.params.MapSolrParams;
 import org.apache.solr.common.params.SolrParams;
 import org.apache.solr.common.util.CommandOperation;
@@ -37,6 +38,7 @@ import org.apache.solr.common.util.Utils;
 import org.apache.solr.handler.DumpRequestHandler;
 import org.apache.solr.handler.ReplicationHandler;
 import org.apache.solr.handler.SchemaHandler;
+import org.apache.solr.handler.SolrConfigHandler;
 import org.apache.solr.handler.UpdateRequestHandler;
 import org.apache.solr.handler.admin.CollectionsHandler;
 import org.apache.solr.handler.admin.CoreAdminHandler;
@@ -433,6 +435,24 @@ public class BaseTestRuleBasedAuthorizationPlugin extends SolrTestCaseJ4 {
         "handler", handler,
         "params", new MapSolrParams(emptyMap()))
         , FORBIDDEN);
+  }
+
+  @Test
+  public void testPredefinedPermissionsWithUnexpectedHttpMethod() {
+    addPermission("schema-read", "admin");
+    addPermission("config-read", "admin");
+    expectThrows(SolrException.class, () -> checkRules(makeMap("resource", "/schema",
+        "userPrincipal", "somebody",
+        "collectionRequests", "mycoll",
+        "httpMethod", "HEAD",
+        "handler", new SchemaHandler())
+        , FORBIDDEN));
+    expectThrows(SolrException.class, () -> checkRules(makeMap("resource", "/config",
+        "userPrincipal", "somebody",
+        "collectionRequests", "mycoll",
+        "httpMethod", "HEAD",
+        "handler", new SolrConfigHandler())
+        , FORBIDDEN));
   }
 
   void addPermission(String permissionName, String role, String path, Map<String, Object> params) {
