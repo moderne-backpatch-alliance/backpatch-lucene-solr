@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 8.11.4.1-backpatch-00001
+release: 8.11.4.1-backpatch-00002
 baseline: v8.11.4+backpatch.baseline
 fixes:
   - cve: CVE-2025-24814
@@ -10,12 +10,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.solr:solr-core
-    note: New in this release; ported onto 8.11.4; fixed at 8.11.4.1-backpatch-00001 (backpatch-lucene-solr@0e457bf).
+    note: Carried from 8.11.4.1-backpatch-00001; ported onto 8.11.4; fixed at 8.11.4.1-backpatch-00001 (backpatch-lucene-solr@0e457bf).
+  - cve: CVE-2026-22022
+    upstream_fix_url: https://github.com/apache/solr/commit/c135e6335c7158fa26e96b0dc386f825255b47c0
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22022
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-lucene-solr/commit/49e5f30
+    basis: adapted
+    artifacts:
+      - org.apache.solr:solr-core
+    note: New in this release; ported onto 8.11.4; fixed at 8.11.4.1-backpatch-00002 (backpatch-lucene-solr@49e5f30).
 tests:
-  commit: 0e457bf600f1819b64a74d35fc5fc006b315d044
+  commit: 49e5f30c5101469ba6aa39920807682bc38e63e8
   command: solr-ant.sh (Ant 1.9.16, Ivy 2.4.0, -Dtests.jvms=2 -Dtests.haltonfailure=false) ant test in solr/core with -Dtests.class for the config, configset, backup, core-admin, ZK client, security and handler classes of the line's CVEs; the report decides
   runtime: openjdk version 1.8.0_382 (Zulu 8.0.382), Apache Ant 1.9.16, Ivy 2.4.0
-  report: solr-core-8.11.4.1-backpatch-00001-tests.zip
-  report_sha256: 2f9c076fe4942fd80dad749fa8244f5e8f125bfcc283775796a2e384535ae165
+  report: solr-core-8.11.4.1-backpatch-00002-tests.zip
+  report_sha256: 4b3db863fc818aa94f82a59e94900a378a64903a5cca599d0c6551c7e7ec0191
   result: pass
-  note: 193 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
+  note: 194 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
