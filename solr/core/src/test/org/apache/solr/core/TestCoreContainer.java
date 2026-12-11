@@ -342,6 +342,27 @@ public class TestCoreContainer extends SolrTestCaseJ4 {
   }
 
   @Test
+  public void testCreateWithConfigSetOutsideAllowPaths() throws Exception {
+    Path solrHome = createTempDir();
+    Path outside = createTempDir().resolve("outsideconfigset");
+    FileUtils.copyDirectory(getFile("solr/configsets/minimal").toPath().toFile(), outside.toFile());
+
+    final CoreContainer cc = new CoreContainer(SolrXmlConfig.fromString(solrHome, CONFIGSETS_SOLR_XML), new MockCoresLocator());
+    try {
+      cc.load();
+      SolrException thrown = expectThrows(SolrException.class,
+          () -> cc.create("outsidecore", ImmutableMap.of("configSet", outside.toAbsolutePath().toString())));
+      assertThat(thrown.getMessage(), containsString("must be relative to SOLR_HOME"));
+
+      SolrCore core = cc.create("insidecore", ImmutableMap.of("configSet", "minimal"));
+      assertThat(core, not(nullValue()));
+    }
+    finally {
+      cc.shutdown();
+    }
+  }
+
+  @Test
   public void testClassLoaderHierarchy() throws Exception {
     final CoreContainer cc = init(CONFIGSETS_SOLR_XML);
     try {
